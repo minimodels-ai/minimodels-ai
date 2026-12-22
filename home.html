@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniModels - The simplest but most powerful AI model zoo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <script>
+        (() => {
+            const readCookie = (name) => {
+                const match = document.cookie.split("; ").find(row => row.startsWith(`${name}=`));
+                return match ? decodeURIComponent(match.slice(name.length + 1)) : null;
+            };
+            let manualTheme = readCookie("theme");
+            if (!manualTheme) {
+                try {
+                    manualTheme = localStorage.getItem("theme");
+                } catch (_) {}
+            }
+            const systemTheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+            const theme = manualTheme === "light" || manualTheme === "dark" ? manualTheme : systemTheme;
+            document.documentElement.dataset.theme = theme;
+            document.documentElement.dataset.themePreference = manualTheme === "light" || manualTheme === "dark" ? manualTheme : "system";
+            document.body.classList.toggle("light-theme", theme === "light");
+        })();
+    </script>
+    <div class="top-bar" aria-label="Top navigation">
+        <div class="top-bar-content">
+            <a class="brand" href="home.html" aria-label="MiniModels home">MiniModels</a>
+            <nav class="top-nav" aria-label="Primary navigation">
+                <a href="#models">Models</a>
+                <a href="#about">About</a>
+            </nav>
+            <div class="top-actions">
+                <label class="search-shell">
+                    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="11" cy="11" r="6.25"></circle>
+                        <path d="m15.5 15.5 4 4"></path>
+                    </svg>
+                    <input id="top-search" type="search" placeholder="Search models" autocomplete="off" aria-label="Search models">
+                    <button class="search-clear" type="button" aria-label="Clear search" tabindex="-1">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5"/></svg>
+                    </button>
+                </label>
+                <a class="icon-button social-switcher" href="https://github.com/" target="_blank" rel="noreferrer" aria-label="Open GitHub">
+                    <svg class="social-icon github-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2C6.48 2 2 6.58 2 12.22c0 4.52 2.87 8.35 6.84 9.71.5.1.68-.22.68-.49 0-.24-.01-1.05-.01-1.91-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .08 1.53 1.05 1.53 1.05.9 1.56 2.35 1.11 2.92.85.09-.66.35-1.11.64-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.34 9.34 0 0 1 12 6.7c.85 0 1.7.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.81-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.18 10.18 0 0 0 22 12.22C22 6.58 17.52 2 12 2Z"/>
+                    </svg>
+                    <img class="social-icon huggingface-icon" src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="" aria-hidden="true">
+                </a>
+                <div class="theme-control">
+                    <button class="icon-button theme-button" type="button" aria-label="Choose theme" title="Choose theme" aria-haspopup="menu" aria-expanded="false">
+                        <svg class="theme-icon theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+                        <svg class="theme-icon theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.7A8.5 8.5 0 0 1 9.3 4a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+                        <span class="mobile-cta-label">Get Started</span>
+                        <svg class="mobile-right-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M14 6.75l5.25 5.25L14 17.25"/></svg>
+                    </button>
+                    <div class="theme-menu" role="menu" aria-label="Theme">
+                        <button type="button" role="menuitem" data-theme-choice="light">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+                            <span>Light</span>
+                        </button>
+                        <button type="button" role="menuitem" data-theme-choice="dark">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.7A8.5 8.5 0 0 1 9.3 4a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+                            <span>Dark</span>
+                        </button>
+                        <button type="button" role="menuitem" data-theme-choice="system">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                            <span>System</span>
+                        </button>
+                    </div>
+                </div>
+                <a class="top-cta" href="#models">Get Started</a>
+            </div>
+            <div class="mobile-expanded-menu" aria-hidden="true">
+                <label class="mobile-search-shell">
+                    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="11" cy="11" r="6.25"></circle>
+                        <path d="m15.5 15.5 4 4"></path>
+                    </svg>
+                    <input type="search" placeholder="Search models" autocomplete="off" aria-label="Search models">
+                    <button class="search-clear" type="button" aria-label="Clear search" tabindex="-1">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5"/></svg>
+                    </button>
+                </label>
+                <nav class="mobile-menu-links" aria-label="Mobile navigation">
+                    <a href="#models">Models</a>
+                    <a href="#about">About</a>
+                    <div class="mobile-social-slot"></div>
+                    <a class="mobile-menu-cta" href="#models"><span>Get Started</span><svg class="mobile-right-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M14 6.75l5.25 5.25L14 17.25"/></svg></a>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <div class="mobile-topbar-mask" aria-hidden="true"></div>
+    <div class="scroll-glow" aria-hidden="true"></div>
+    <div class="right-edge-probe" aria-hidden="true"></div>
+    <div class="page-scrollbar" aria-hidden="true">
+        <div class="page-scrollbar-thumb"></div>
+    </div>
+    <div class="mobile-theme-dock">
+        <button class="mobile-theme-trigger" type="button" aria-haspopup="menu" aria-expanded="false">
+            <span class="mobile-theme-trigger-label">Theme</span>
+            <svg class="theme-icon theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+            <svg class="theme-icon theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.7A8.5 8.5 0 0 1 9.3 4a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+        </button>
+        <div class="mobile-theme-menu" role="menu" aria-label="Theme">
+            <button type="button" role="menuitem" data-mobile-theme-choice="light">Light</button>
+            <button type="button" role="menuitem" data-mobile-theme-choice="dark">Dark</button>
+            <button type="button" role="menuitem" data-mobile-theme-choice="system">System</button>
+        </div>
+    </div>
+    <section class="hero-image" aria-label="MiniModels introduction">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-copy">
+            <h1 class="hero-title" aria-live="polite">
+                <span id="typed-text"></span><span class="typing-caret" aria-hidden="true"></span>
+            </h1>
+        </div>
+    </section>
+    <main class="content">
+      <header class="content-inner">
+        <h1 class="section-title" id="models">MiniModels</h1>
+        <div class="switch" role="tablist" aria-label="Model category">
+          <button class="switch-button active" type="button" role="tab" aria-selected="true" data-category="luna">Luna</button>
+          <button class="switch-button" type="button" role="tab" aria-selected="false" data-category="vidi">Vidi</button>
+          <button class="switch-button" type="button" role="tab" aria-selected="false" data-category="visual">Visual</button>
+        </div>
+        <div class="model-grid" aria-label="MiniModels items">
+          <a class="model-card avatar-pink-blue" data-category="luna" href="model.html?model=MiniPhi">
+            <span class="model-avatar" aria-hidden="true"></span>
+            <h2>Mina Luna 2</h2>
+          </a>
+          <a class="model-card avatar-orange-violet" data-category="vidi" href="model.html?model=NovaTiny">
+            <span class="model-avatar" aria-hidden="true"></span>
+            <h2>Mina Vidi 1</h2>
+          </a>
+          <a class="model-card avatar-mint-cyan" data-category="visual" href="model.html?model=Pulse">
+            <span class="model-avatar" aria-hidden="true"></span>
+            <h2>Mina Visual 1</h2>
+          </a>
+          <a class="model-card avatar-sunset" data-category="luna" href="model.html?model=Solar">
+            <span class="model-avatar" aria-hidden="true"></span>
+            <h2>Mina Luna 2.1</h2>
+          </a>
+          <a class="model-card avatar-lime-blue" data-category="vidi" href="model.html?model=Vertex">
+            <span class="model-avatar" aria-hidden="true"></span>
+            <h2>Mina Vidi 2</h2>
+          </a>
+          <a class="model-card avatar-coral-purple" data-category="visual" href="model.html?model=Ember">
+            <span class="model-avatar" aria-hidden="true"></span>
+            <h2>Mina Visual 2</h2>
+          </a>
+          <a class="model-card avatar-sky-gold" data-category="visual" href="model.html?model=Lumen">
+            <span class="model-avatar" aria-hidden="true"></span>
+            <h2>Mina Visual 2.5</h2>
+          </a>
+          <a class="model-card avatar-indigo-mint" data-category="visual" href="model.html?model=Drift">
+            <span class="model-avatar" aria-hidden="true"></span>
+            <h2>Mina Visual 3</h2>
+          </a>
+        </div>
+      </header>
+    </main>
+    <script src="home.js"></script>
+</body>
+</html>

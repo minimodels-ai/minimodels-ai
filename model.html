@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Introduction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 32px 20px;
+            color: #fff;
+            background: #090a0c;
+            font-family: "Manrope", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+        }
+        main {
+            width: min(760px, 100%);
+            margin: 0 auto;
+            padding: 48px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 28px;
+            background: rgba(255,255,255,.045);
+        }
+        a { color: rgba(255,255,255,.72); }
+        h1 { margin: 28px 0 12px; font-size: clamp(42px, 8vw, 72px); }
+        p { color: rgba(255,255,255,.68); line-height: 1.7; }
+    </style>
+</head>
+<body>
+    <main>
+        <a href="home.html">← Back to MiniModels</a>
+        <h1 id="model-name">Model</h1>
+        <p>This is the introduction page for <strong id="model-name-inline">this model</strong>. Add model details, capabilities, benchmarks, and usage information here.</p>
+    </main>
+    <script src="model.js"></script>
+</body>
+</html>
